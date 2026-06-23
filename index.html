@@ -355,7 +355,7 @@
       font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: rgba(8,14,26,0.45);
+      color: rgba(242,238,234,0.72);
       margin-bottom: 0.45rem;
     }
 
@@ -426,9 +426,10 @@
   <div style="max-width: 1280px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1;">
     <div style="display: flex; align-items: center; justify-content: space-between; height: 144px; gap: 1.5rem;">
 
-      <!-- Logo Left only -->
-      <a href="#" aria-label="LILM Digital Services Limited" style="flex-shrink: 0; display: flex; align-items: center;">
+      <!-- Logo Left + mobile LogoRight -->
+      <a href="#" aria-label="LILM Digital Services Limited" style="flex-shrink: 0; display: flex; align-items: center; gap: 0.5rem;">
         <img src="brand_assets/LogoLeft.svg" alt="LILM Digital Services Limited" style="height: 104px; display: block;" />
+        <img src="brand_assets/LogoRight.svg" alt="" aria-hidden="true" class="show-mobile" style="height: 62px; display: none; opacity: 0.9;" />
       </a>
 
       <!-- Nav Center — collapses to hamburger below 1200px -->
@@ -495,6 +496,20 @@
       padding-left: 0.8rem !important;
       padding-right: 0.8rem !important;
     }
+    /* Hero stats — wrap to 2-col grid, hide vertical dividers */
+    .hero-stats-row {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 1.5rem !important;
+      justify-items: center;
+    }
+    .hero-stats-row > [aria-hidden="true"] { display: none !important; }
+    /* Results stats-grid — smaller cell padding on mobile */
+    .stats-grid > div { padding: 1.5rem 0.75rem !important; }
+    /* Who We Serve cards — reduce left padding by 50% */
+    .audience-grid .card { padding-left: 1.25rem !important; }
+    /* Contact form card — reduce side padding by 50% */
+    #contact-card { padding-left: 1.375rem !important; padding-right: 1.375rem !important; }
   }
   @media (min-width: 901px) {
     .show-mobile   { display: none !important; }
@@ -553,7 +568,7 @@
       </div>
 
       <!-- Stats row -->
-      <div class="anim-up-4" style="display:flex;flex-wrap:nowrap;gap:0;padding-top:2rem;border-top:1px solid rgba(216,181,109,0.12);justify-content:center;align-items:center;">
+      <div class="anim-up-4 hero-stats-row" style="display:flex;flex-wrap:nowrap;gap:0;padding-top:2rem;border-top:1px solid rgba(216,181,109,0.12);justify-content:center;align-items:center;">
 
         <div style="padding:0 1.75rem 0;text-align:center;">
           <div style="font-family:'Cormorant Garamond',serif;font-size:2.625rem;font-weight:600;line-height:1;" class="gold-text">15+</div>
@@ -574,9 +589,9 @@
           <div style="font-size:0.6875rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:rgba(8,14,26,0.45);margin-top:0.35rem;">Case Studies</div>
         </div>
 
-        <div aria-hidden="true" style="width:1px;height:44px;flex-shrink:0;background:linear-gradient(to bottom,transparent,rgba(216,181,109,0.5) 50%,transparent);" class="hidden-mobile"></div>
+        <div aria-hidden="true" style="width:1px;height:44px;flex-shrink:0;background:linear-gradient(to bottom,transparent,rgba(216,181,109,0.5) 50%,transparent);"></div>
 
-        <div style="padding:0 1.75rem 0;text-align:center;" class="hidden-mobile">
+        <div style="padding:0 1.75rem 0;text-align:center;">
           <div style="font-family:'Cormorant Garamond',serif;font-size:2.625rem;font-weight:600;line-height:1;" class="gold-text">30d</div>
           <div style="font-size:0.6875rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:rgba(8,14,26,0.45);margin-top:0.35rem;">Avg. Time to Launch</div>
         </div>
@@ -680,10 +695,9 @@
       <svg width="32" height="22" viewBox="0 0 32 22" fill="none" aria-hidden="true" style="margin-bottom:1rem;opacity:0.4;">
         <path d="M0 22V12.4C0 5.36 4.48 1.12 13.44 0l1.12 2.24C9.6 3.2 7.04 5.6 6.4 9.6H13.44V22H0zm18.56 0V12.4C18.56 5.36 23.04 1.12 32 0l1.12 2.24C28.16 3.2 25.6 5.6 24.96 9.6H32V22H18.56z" fill="#d8b56d"/>
       </svg>
-      <blockquote style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-style:italic;font-weight:300;color:#000000;line-height:1.55;margin:0 0 1rem;">
+      <blockquote style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-style:italic;font-weight:300;color:#000000;line-height:1.55;margin:0;">
         Most content distribution campaigns fail because the connection between the brand and the customer experience is broken.
       </blockquote>
-      <cite style="font-size:0.6875rem;letter-spacing:0.1em;text-transform:uppercase;color:#0d1629;font-style:normal;">Mihir Khetani, COO, LILM Digital Services Limited</cite>
     </div>
 
   </div>
@@ -756,7 +770,7 @@
     -webkit-user-select: none;
     transition: transform 0.55s cubic-bezier(0.34,1.56,0.64,1), opacity 0.35s ease;
     will-change: transform;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.55), 0 4px 16px rgba(0,0,0,0.3);
+    box-shadow: none;
   }
   .cstack-inner {
     width: 100%;
@@ -774,7 +788,7 @@
   }
   .cstack-dot.on { background: #d8b56d; transform: scale(1.35); }
   .cstack-dot:hover:not(.on) { background: rgba(216,181,109,0.55); }
-  @media (max-width: 640px) { #cstack-stage { height: 515px !important; } }
+  @media (max-width: 640px) { #cstack-stage { height: 720px !important; } }
 </style>
 
 
@@ -1053,7 +1067,8 @@
       </div>
 
       <!-- Contact form -->
-      <div class="card card-elevated reveal" style="text-align:left;padding:2.75rem;border-radius:20px;max-width:600px;margin:0 auto;">
+      <div id="contact-card" class="card card-elevated reveal" style="text-align:left;padding:2.75rem;border-radius:20px;max-width:600px;margin:0 auto;">
+        <p style="font-size:0.6875rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(242,238,234,0.72);margin:0 0 0.5rem;">Schedule a Platform Demo</p>
         <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.625rem;font-weight:500;color:#0d1629;margin:0 0 1.75rem;">Send Us a Message</h3>
         <form id="contact-form" onsubmit="handleFormSubmit(event);" style="display:flex;flex-direction:column;gap:1.125rem;">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;" class="form-2col">
@@ -1135,39 +1150,26 @@
         </p>
       </div>
 
-      <!-- Link columns: 2-col on mobile, 4-col on md+ -->
+      <!-- Link columns: 2-col on mobile, 3-col on md+ -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;" class="footer-links-grid">
 
-        <!-- Services -->
-        <div class="footer-anim" style="--fd:0.15s">
-          <p class="eyebrow" style="margin:0 0 1rem;font-size:0.6875rem;letter-spacing:0.1em;">Services</p>
-          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.55rem;">
-            <li><a href="#services" class="footer-link">Content Syndication</a></li>
-            <li><a href="#services" class="footer-link">USSD &amp; SMS</a></li>
-            <li><a href="#services" class="footer-link">Carrier Billing</a></li>
-            <li><a href="#services" class="footer-link">Audience Targeting</a></li>
-          </ul>
-        </div>
-
         <!-- Company -->
-        <div class="footer-anim" style="--fd:0.25s">
+        <div class="footer-anim" style="--fd:0.15s">
           <p class="eyebrow" style="margin:0 0 1rem;font-size:0.6875rem;letter-spacing:0.1em;">Company</p>
           <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.55rem;">
-            <li><a href="#audience" class="footer-link">About Us</a></li>
-            <li><a href="#proof"    class="footer-link">Case Studies</a></li>
-            <li><a href="#faq"      class="footer-link">FAQ</a></li>
-            <li><a href="#contact"  class="footer-link">Contact</a></li>
+            <li><a href="#faq"     class="footer-link">FAQ</a></li>
+            <li><a href="#contact" class="footer-link">Contact</a></li>
+            <li><a href="tel:+254720836847"                    class="footer-link">+254 720 836 847</a></li>
+            <li><a href="mailto:info@lilmdigitalservices.com"  class="footer-link">info@lilmdigitalservices.com</a></li>
           </ul>
         </div>
 
         <!-- Resources -->
-        <div class="footer-anim" style="--fd:0.35s">
+        <div class="footer-anim" style="--fd:0.25s">
           <p class="eyebrow" style="margin:0 0 1rem;font-size:0.6875rem;letter-spacing:0.1em;">Resources</p>
           <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.55rem;">
-            <li><a href="#"        class="footer-link">Blog</a></li>
-            <li><a href="#contact" class="footer-link">Partner With Us</a></li>
-            <li><a href="#"        class="footer-link">Privacy Policy</a></li>
-            <li><a href="#"        class="footer-link">Terms of Service</a></li>
+            <li><a href="#contact"       class="footer-link">Partner With Us</a></li>
+            <li><a href="privacy.html"   class="footer-link">Privacy Policy</a></li>
           </ul>
         </div>
 
@@ -1176,29 +1178,25 @@
           <p class="eyebrow" style="margin:0 0 1rem;font-size:0.6875rem;letter-spacing:0.1em;">Social Links</p>
           <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.55rem;">
             <li>
-              <a href="#" class="footer-link footer-social-link">
-                <!-- Facebook -->
+              <a href="https://facebook.com/LILMDigitalServices" target="_blank" rel="noopener noreferrer" class="footer-link footer-social-link">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
                 Facebook
               </a>
             </li>
             <li>
-              <a href="#" class="footer-link footer-social-link">
-                <!-- Instagram -->
+              <a href="https://instagram.com/LILMDigitalServices" target="_blank" rel="noopener noreferrer" class="footer-link footer-social-link">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
                 Instagram
               </a>
             </li>
             <li>
-              <a href="#" class="footer-link footer-social-link">
-                <!-- YouTube -->
+              <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" class="footer-link footer-social-link">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.5C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg>
                 YouTube
               </a>
             </li>
             <li>
-              <a href="#" class="footer-link footer-social-link">
-                <!-- LinkedIn -->
+              <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="footer-link footer-social-link">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
                 LinkedIn
               </a>
@@ -1214,7 +1212,7 @@
 
 <style>
   @media (min-width: 768px) {
-    footer .footer-links-grid { grid-template-columns: repeat(4, 1fr) !important; }
+    footer .footer-links-grid { grid-template-columns: repeat(3, 1fr) !important; }
   }
   @media (min-width: 1024px) {
     footer .footer-main-grid { grid-template-columns: 1fr 2fr !important; }
