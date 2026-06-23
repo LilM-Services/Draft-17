@@ -718,7 +718,7 @@
   <div style="max-width:1280px;margin:0 auto;padding:0 2rem;position:relative;z-index:2;">
 
     <!-- Header -->
-    <div style="text-align:center;margin-bottom:1.75rem;" class="reveal">
+    <div style="text-align:center;margin-bottom:0;" class="reveal">
       <p class="eyebrow" style="margin-bottom:1rem;">The Platform</p>
       <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.125rem,4.5vw,3.375rem);font-weight:400;letter-spacing:-0.03em;color:#0d1629;line-height:1.12;margin:0 0 0.5rem;">
         One Platform. Every Channel.
@@ -732,7 +732,7 @@
     </div>
 
     <!-- Card Stack -->
-    <div class="reveal" style="width:100%;">
+    <div class="reveal" style="width:100%;margin-top:112px;">
       <div id="cstack-stage"
         tabindex="0"
         role="region"
@@ -742,7 +742,7 @@
         <div aria-hidden="true" style="pointer-events:none;position:absolute;left:50%;top:1.5rem;width:65%;height:12rem;transform:translateX(-50%);border-radius:9999px;background:rgba(186,142,66,0.06);filter:blur(3rem);z-index:0;"></div>
         <div aria-hidden="true" style="pointer-events:none;position:absolute;left:50%;bottom:0;width:72%;height:8rem;transform:translateX(-50%);border-radius:9999px;background:rgba(0,0,0,0.2);filter:blur(3rem);z-index:0;"></div>
       </div>
-      <div id="cstack-dots" style="margin-top:1.75rem;display:flex;align-items:center;justify-content:center;gap:0.625rem;"></div>
+      <div id="cstack-dots" style="margin-top:-315px;display:flex;align-items:center;justify-content:center;gap:0.625rem;position:relative;z-index:10;"></div>
     </div>
 
     <!-- Positioning line -->
@@ -762,7 +762,7 @@
 <style>
   .cstack-card {
     position: absolute;
-    bottom: 0;
+    top: 0;
     left: 50%;
     transform-style: preserve-3d;
     border-radius: 16px;
@@ -789,7 +789,10 @@
   }
   .cstack-dot.on { background: #d8b56d; transform: scale(1.35); }
   .cstack-dot:hover:not(.on) { background: rgba(216,181,109,0.55); }
-  @media (max-width: 640px) { #cstack-stage { height: 1360px !important; } }
+  @media (max-width: 640px) {
+    #cstack-stage { height: 2720px !important; }
+    #cstack-dots  { margin-top: -2222px !important; }
+  }
 </style>
 
 
