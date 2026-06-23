@@ -711,7 +711,6 @@
 ══════════════════════════════════════════ -->
 <section id="services" class="section section-base" style="position:relative;overflow:hidden;">
   <!-- Dotted wave surface -->
-  <div id="services-dotted" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;"></div>
 
   <!-- Ambient glow -->
   <div aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:700px;height:700px;background:radial-gradient(ellipse at center,rgba(186,142,66,0.08) 0%,transparent 68%);pointer-events:none;z-index:1;"></div>
@@ -719,7 +718,7 @@
   <div style="max-width:1280px;margin:0 auto;padding:0 2rem;position:relative;z-index:2;">
 
     <!-- Header -->
-    <div style="text-align:center;margin-bottom:3.5rem;" class="reveal">
+    <div style="text-align:center;margin-bottom:1.75rem;" class="reveal">
       <p class="eyebrow" style="margin-bottom:1rem;">The Platform</p>
       <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.125rem,4.5vw,3.375rem);font-weight:400;letter-spacing:-0.03em;color:#0d1629;line-height:1.12;margin:0 0 0.5rem;">
         One Platform. Every Channel.
@@ -738,7 +737,7 @@
         tabindex="0"
         role="region"
         aria-label="Platform services"
-        style="position:relative;width:100%;height:610px;overflow:visible;">
+        style="position:relative;width:100%;height:885px;overflow:visible;">
         <!-- Spotlight washes -->
         <div aria-hidden="true" style="pointer-events:none;position:absolute;left:50%;top:1.5rem;width:65%;height:12rem;transform:translateX(-50%);border-radius:9999px;background:rgba(186,142,66,0.06);filter:blur(3rem);z-index:0;"></div>
         <div aria-hidden="true" style="pointer-events:none;position:absolute;left:50%;bottom:0;width:72%;height:8rem;transform:translateX(-50%);border-radius:9999px;background:rgba(0,0,0,0.2);filter:blur(3rem);z-index:0;"></div>
@@ -790,7 +789,7 @@
   }
   .cstack-dot.on { background: #d8b56d; transform: scale(1.35); }
   .cstack-dot:hover:not(.on) { background: rgba(216,181,109,0.55); }
-  @media (max-width: 640px) { #cstack-stage { height: 936px !important; } }
+  @media (max-width: 640px) { #cstack-stage { height: 1360px !important; } }
 </style>
 
 
@@ -1572,105 +1571,6 @@
 })();
 </script>
 
-<!-- ══════════════════════════════════════════
-     DOTTED WAVE SURFACE — PLATFORM SECTION
-══════════════════════════════════════════ -->
-<script>
-(function () {
-  if (typeof THREE === 'undefined') return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  var container = document.getElementById('services-dotted');
-  if (!container) return;
-
-  var SEPARATION = 150;
-  var AMOUNTX    = 40;
-  var AMOUNTY    = 60;
-
-  function getSize() {
-    return { w: container.offsetWidth, h: container.offsetHeight };
-  }
-
-  var sz   = getSize();
-  var scene = new THREE.Scene();
-
-  var camera = new THREE.PerspectiveCamera(60, sz.w / sz.h, 1, 10000);
-  camera.position.set(0, 380, 1280);
-
-  var renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(sz.w, sz.h);
-  renderer.setClearColor(0x000000, 0);
-  container.appendChild(renderer.domElement);
-
-  /* Build particle geometry */
-  var positions = [];
-  var colors    = [];
-  /* Gold tones cycling by position for a subtle two-tone shimmer */
-  var goldA = [186/255, 142/255, 66/255];   /* #ba8e42 */
-  var goldB = [216/255, 181/255, 109/255];  /* #d8b56d */
-
-  for (var ix = 0; ix < AMOUNTX; ix++) {
-    for (var iy = 0; iy < AMOUNTY; iy++) {
-      positions.push(
-        ix * SEPARATION - (AMOUNTX * SEPARATION) / 2,
-        0,
-        iy * SEPARATION - (AMOUNTY * SEPARATION) / 2
-      );
-      var g = (ix + iy) % 2 === 0 ? goldA : goldB;
-      colors.push(g[0], g[1], g[2]);
-    }
-  }
-
-  var geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  geometry.setAttribute('color',    new THREE.Float32BufferAttribute(colors, 3));
-
-  var material = new THREE.PointsMaterial({
-    size: 7,
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.45,
-    sizeAttenuation: true,
-  });
-
-  var points = new THREE.Points(geometry, material);
-  scene.add(points);
-
-  var count = 0;
-  var posArr = geometry.attributes.position.array;
-  var animId;
-
-  function animate() {
-    animId = requestAnimationFrame(animate);
-
-    var i = 0;
-    for (var ix = 0; ix < AMOUNTX; ix++) {
-      for (var iy = 0; iy < AMOUNTY; iy++) {
-        posArr[i * 3 + 1] =
-          Math.sin((ix + count) * 0.3) * 50 +
-          Math.sin((iy + count) * 0.5) * 50;
-        i++;
-      }
-    }
-    geometry.attributes.position.needsUpdate = true;
-    renderer.render(scene, camera);
-    count += 0.07;
-  }
-
-  animate();
-
-  /* Respond to section resize */
-  var ro = new ResizeObserver(function () {
-    var s = getSize();
-    if (s.w === 0 || s.h === 0) return;
-    camera.aspect = s.w / s.h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(s.w, s.h);
-  });
-  ro.observe(container);
-})();
-</script>
 
 <!-- ══════════════════════════════════════════
      HERO GLOBE ANIMATION
