@@ -797,7 +797,7 @@
   .cstack-dot:hover:not(.on) { background: rgba(216,181,109,0.55); }
   @media (max-width: 640px) {
     #cstack-stage { height: 2720px !important; }
-    #cstack-dots  { margin-top: -2103px !important; }
+    #cstack-dots  { margin-top: -2025px !important; }
   }
 </style>
 
@@ -1621,8 +1621,8 @@
 
   /* sizing */
   var vw = window.innerWidth;
-  var CARD_W = vw > 680 ? 480 : vw > 420 ? 436 : 347;
-  var CARD_H = vw > 680 ? 480 : 517;
+  var CARD_W = vw > 680 ? 480 : vw > 420 ? 414 : 330;
+  var CARD_H = vw > 680 ? 480 : 595;
   var MAX_OFF = vw > 680 ? 3 : 2;
   var SPREAD  = vw > 680 ? 44 : 28;
   var SPACING = Math.round(CARD_W * (1 - 0.48));
